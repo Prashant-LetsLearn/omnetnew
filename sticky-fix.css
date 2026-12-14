@@ -1,0 +1,10 @@
+/* Defensive: the legacy sticky-call bar must never render beside the
+   replacement mobile action bar (Call Now | WhatsApp | Get Quote). */
+body:has(.m-action-bar) .omnet-sticky-bar,
+body:has(.m-action-bar) .omnet-sticky-call,
+body:has(.m-action-bar) .omnet-sticky-phone,
+body:has(.m-action-bar) .omnet-sticky-wa {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}

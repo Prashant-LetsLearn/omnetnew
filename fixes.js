@@ -39,14 +39,6 @@
       el.style.zIndex = '99998';
     });
 
-    // Fix the mobile sticky bar WhatsApp
-    document.querySelectorAll('.omnet-sticky-wa').forEach(function (el) {
-      el.href = WA_URL;
-      el.target = '_blank';
-      el.rel = 'noopener noreferrer';
-      el.style.pointerEvents = 'auto';
-    });
-
     // Fix waWrap container z-index
     var waWrap = document.getElementById('waWrap');
     if (waWrap) {
