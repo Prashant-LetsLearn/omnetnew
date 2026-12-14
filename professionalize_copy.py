@@ -17,7 +17,7 @@ REPLACEMENTS = {
     "Since 2016 we've delivered IT, software, and security work for 500+ businesses across India and internationally. Written SLAs. Single GST invoice. One escalation path.": "Since 2016, we've delivered IT, software, and security projects for businesses across India and internationally. Written SLAs. Clear invoicing. One escalation path.",
     "Website Designing &amp; Development": "Website Design &amp; Development",
     "Website Designing & Development": "Website Design & Development",
-    "CERT-In empanelled. growing businesses.": "CERT-In empanelled services for growing businesses.",
+    "CERT-In empanelled. growing businesses.": "IT services for growing businesses.",
     "Guaranteed first-response time for remote support tickets.": "Contracted first-response target for eligible remote support tickets.",
     "Tooling rollout and full documentation. RMM, helpdesk portal, monitoring, and security baseline deployed in parallel with your existing IT. Zero downtime guaranteed.": "Tooling rollout and full documentation. RMM, helpdesk, monitoring, and the security baseline are deployed alongside your existing IT to minimize disruption.",
     "OMNET HQ at Nehru Place — India's largest IT hub": "Visit OMNET IT Solutions at Nehru Place",

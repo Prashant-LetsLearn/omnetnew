@@ -1,7 +1,7 @@
 {
   "name": "OMNET IT Solutions",
   "short_name": "OMNET",
-  "description": "CERT-In empanelled IT support, managed services, cybersecurity, cloud and infrastructure across India and globally.",
+  "description": "IT support, managed services, cybersecurity, cloud and infrastructure across India.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
