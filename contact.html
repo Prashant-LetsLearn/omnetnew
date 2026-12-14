@@ -334,7 +334,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 
 <section class="x-hero">
   <div class="container">
-    <span class="eyebrow"><i class="ri-customer-service-2-line"></i> We respond fast. Our team responds quickly.</span>
+    <span class="eyebrow"><i class="ri-customer-service-2-line"></i> Talk to our team directly.</span>
     <h1>Talk to a senior IT engineer, not a call screener</h1>
     <p class="lede">Comparing IT providers? Facing an urgent outage? Want a priced AMC proposal? Within the hour, you speak to someone who can actually help.</p>
     <div class="hero-cta">
@@ -400,6 +400,8 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 <script>
 (function(){
   var f=document.getElementById('quickEnquiryForm'); if(!f) return;
+  var svc=new URLSearchParams(location.search).get('service');
+  if(svc){ var sel=f.querySelector('select[name=service]'); if(sel){ for(var i=0;i<sel.options.length;i++){ if(sel.options[i].value===svc){ sel.value=svc; break; } } } }
   var msg=document.getElementById('qeMsg'), btn=document.getElementById('qeSubmit');
   f.addEventListener('submit', async function(e){
     e.preventDefault();
@@ -431,7 +433,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     <div class="ct-paths">
       <div class="ct-path">
         <h3><i class="ri-search-eye-line"></i> New inquiry</h3>
-        <p>Choosing an IT provider? Book a free 60-minute review call. We check your current IT setup and send a priced proposal promptly.</p>
+        <p>Choosing an IT provider? Book a free 60-minute review call. We check your current IT setup and send a priced proposal.</p>
         <a href="tel:+918920603270"><i class="ri-arrow-right-line"></i> Call Us: +91 89206 03270</a>
       </div>
       <div class="ct-path">
@@ -441,12 +443,12 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       </div>
       <div class="ct-path">
         <h3><i class="ri-price-tag-3-line"></i> Pricing &amp; proposals</h3>
-        <p>Priced proposal promptly of a review call. invoices and a clear scope of work (SOW).</p>
+        <p>A priced proposal after a review call. invoices and a clear scope of work (SOW).</p>
         <a href="tel:+919810663774"><i class="ri-arrow-right-line"></i> Sales: +91 89206 03270</a>
       </div>
       <div class="ct-path">
         <h3><i class="ri-alarm-warning-line"></i> Emergency — P1 down</h3>
-        <p>Server down? Ransomware? Email not working? Call technical support directly. We respond remotely promptly.</p>
+        <p>Server down? Ransomware? Email not working? Call our technical support team directly for remote help.</p>
         <a href="tel:+918920603270"><i class="ri-arrow-right-line"></i> Emergency: +91 89206 03270</a>
       </div>
     </div>
@@ -513,7 +515,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       <p class="intro">We support clients remotely across India and abroad. We can also visit onsite for hardware, network and project work, depending on location and scope.</p>
     </div>
     <div class="ct-coverage">
-      <div class="zone"><h4><i class="ri-global-line"></i> Remote — Pan India</h4><p>24/7 helpdesk · Secure screen-sharing · Most tickets fixed the same day · 20-min response promise (SLA) for urgent issues</p></div>
+      <div class="zone"><h4><i class="ri-global-line"></i> Remote — Pan India</h4><p>24/7 helpdesk · Secure screen-sharing · Prompt response for urgent issues</p></div>
       <div class="zone"><h4><i class="ri-earth-line"></i> Remote — Global</h4><p>Clients in UAE, Singapore, UK, US &amp; Australia · Staff cover your time zone · Invoices in USD / EUR / GBP</p></div>
       <div class="zone"><h4><i class="ri-map-pin-2-line"></i> Onsite — North India</h4><p>Delhi · Noida · Greater Noida · Gurugram · Ghaziabad · Faridabad · Chandigarh · Jaipur · Lucknow</p></div>
       <div class="zone"><h4><i class="ri-map-pin-2-line"></i> Onsite — West India</h4><p>Mumbai · Pune · Ahmedabad · Surat · Indore · Nagpur</p></div>
