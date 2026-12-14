@@ -400,6 +400,8 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 <script>
 (function(){
   var f=document.getElementById('quickEnquiryForm'); if(!f) return;
+  var svc=new URLSearchParams(location.search).get('service');
+  if(svc){ var sel=f.querySelector('select[name=service]'); if(sel){ for(var i=0;i<sel.options.length;i++){ if(sel.options[i].value===svc){ sel.value=svc; break; } } } }
   var msg=document.getElementById('qeMsg'), btn=document.getElementById('qeSubmit');
   f.addEventListener('submit', async function(e){
     e.preventDefault();
