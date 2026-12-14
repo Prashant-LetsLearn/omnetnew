@@ -182,7 +182,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     <div class="header-cta">
       <a href="tel:+918920603270" class="header-phone"><i class="ri-phone-line"></i> Call Us</a>
       <button onclick="cbOpen&&cbOpen()" style="display:flex;align-items:center;gap:6px;background:linear-gradient(135deg,#f97316,#eab308);color:#fff;border:none;border-radius:50px;padding:8px 15px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;animation:cbPulse 2s infinite;"><i class="ri-callback-line" style="font-size:15px;"></i> Request Callback</button>
-      <a href="pricing.html" class="btn-primary">Get Quote</a>
+      <a href="contact.html#enquiry" class="btn-primary">Get Quote</a>
     </div>
     <button class="mobile-menu-btn" aria-label="Toggle menu"><i class="ri-menu-line" style="font-size:1.5rem"></i></button>
   </div>
@@ -376,7 +376,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       <a href="blog.html">Blog</a>
       <hr class="mobile-nav-divider"/>
       <a href="tel:+918920603270"><i class="ri-phone-line"></i> Call Us</a>
-      <a href="pricing.html" style="background:linear-gradient(135deg,#14b8a6,#0891b2);color:#fff;text-align:center;font-weight:700;margin-top:.5rem">Get Quote</a>
+      <a href="contact.html#enquiry" style="background:linear-gradient(135deg,#14b8a6,#0891b2);color:#fff;text-align:center;font-weight:700;margin-top:.5rem">Get Quote</a>
     </div>
   </div>
 </header>
@@ -394,6 +394,84 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     </div>
   </div>
 </section>
+
+<section class="x-section" id="enquiry" aria-labelledby="enquiry-h2" style="scroll-margin-top:90px">
+  <div class="container" style="max-width:720px">
+    <h2 id="enquiry-h2">Talk to Our IT Solutions Team</h2>
+    <p>Tell us about your business requirements, office setup or IT support needs. Our team will help you identify a suitable solution and prepare a clear quotation.</p>
+    <form id="quickEnquiryForm" novalidate style="display:grid;gap:12px;margin-top:16px">
+      <input type="hidden" name="access_key" value="2af0c0f5-01fa-4349-b83c-fff623cb969b">
+      <input type="hidden" name="subject" value="New enquiry from omnetit.in (Quick Enquiry)">
+      <input type="text" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+      <label>Full Name <span aria-hidden="true">*</span>
+        <input type="text" name="name" required autocomplete="name" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px">
+      </label>
+      <label>Phone Number <small>(or email below)</small>
+        <input type="tel" name="phone" autocomplete="tel" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px">
+      </label>
+      <label>Email Address <small>(or phone above)</small>
+        <input type="email" name="email" autocomplete="email" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px">
+      </label>
+      <label>Service Required <span aria-hidden="true">*</span>
+        <select name="service" required style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px">
+          <option value="">Select a service</option>
+          <option>New Office IT Setup</option>
+          <option>Corporate IT AMC</option>
+          <option>Managed IT Services</option>
+          <option>IT Support</option>
+          <option>Network Infrastructure</option>
+          <option>Microsoft 365 and Google Workspace</option>
+          <option>Cybersecurity</option>
+          <option>Cloud and Servers</option>
+          <option>Hardware Purchase and Rental</option>
+          <option>Other IT Requirements</option>
+        </select>
+      </label>
+      <label>Company Name
+        <input type="text" name="company" autocomplete="organization" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px">
+      </label>
+      <label>Office Location
+        <input type="text" name="office_location" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px">
+      </label>
+      <label>Number of Employees
+        <input type="text" name="employees" inputmode="numeric" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px">
+      </label>
+      <label>Preferred Callback Time <small>(optional)</small>
+        <input type="text" name="callback_time" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px">
+      </label>
+      <label>Project Description
+        <textarea name="message" rows="4" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px"></textarea>
+      </label>
+      <p style="font-size:13px;color:#475569;margin:0">By submitting, you agree that we may contact you about your enquiry. We do not sell or share your details.</p>
+      <div id="qeMsg" role="status" aria-live="polite" style="font-weight:600"></div>
+      <button type="submit" id="qeSubmit" class="btn-fill" style="justify-self:start">Get Your Quotation</button>
+    </form>
+  </div>
+</section>
+<script>
+(function(){
+  var f=document.getElementById('quickEnquiryForm'); if(!f) return;
+  var msg=document.getElementById('qeMsg'), btn=document.getElementById('qeSubmit');
+  f.addEventListener('submit', async function(e){
+    e.preventDefault();
+    msg.textContent='';
+    var d=new FormData(f);
+    if(!d.get('name')||!d.get('service')){ msg.style.color='#b91c1c'; msg.textContent='Please enter your name and select a service.'; return; }
+    if(!(d.get('phone')||d.get('email'))){ msg.style.color='#b91c1c'; msg.textContent='Please enter a phone number or email address.'; return; }
+    if(d.get('botcheck')) return;
+    btn.disabled=true; btn.textContent='Sending...';
+    try{
+      var res=await fetch('https://api.web3forms.com/submit',{method:'POST',body:d});
+      var j=await res.json();
+      if(j && j.success){ f.reset(); msg.style.color='#15803d'; msg.textContent='Thank you. Our team will contact you shortly.'; }
+      else throw new Error('rejected');
+    }catch(err){
+      msg.style.color='#b91c1c';
+      msg.textContent='We could not send your enquiry. Please call +91 89206 03270 or WhatsApp us.';
+    }finally{ btn.disabled=false; btn.textContent='Get Your Quotation'; }
+  });
+})();
+</script>
 
 <section class="x-section">
   <div class="container">
