@@ -399,6 +399,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 </section>
 <script>
 (function(){
+  function ev(n,p){ try{ if(window.gtag) window.gtag('event',n,p); }catch(x){} }
   var f=document.getElementById('quickEnquiryForm'); if(!f) return;
   var svc=new URLSearchParams(location.search).get('service');
   if(svc){ var sel=f.querySelector('select[name=service]'); if(sel){ for(var i=0;i<sel.options.length;i++){ if(sel.options[i].value===svc){ sel.value=svc; break; } } } }
@@ -407,16 +408,16 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     e.preventDefault();
     msg.textContent='';
     var d=new FormData(f);
-    if(!d.get('name')||!d.get('service')){ msg.style.color='#b91c1c'; msg.textContent='Please enter your name and select a service.'; return; }
-    if(!(d.get('phone')||d.get('email'))){ msg.style.color='#b91c1c'; msg.textContent='Please enter a phone number or email address.'; return; }
+    if(!d.get('name')||!d.get('service')){ msg.style.color='#b91c1c'; msg.textContent='Please enter your name and select a service.'; ev('form_error',{form_id:'quickEnquiryForm',reason:'validation_name_service'}); return; }
+    if(!(d.get('phone')||d.get('email'))){ msg.style.color='#b91c1c'; msg.textContent='Please enter a phone number or email address.'; ev('form_error',{form_id:'quickEnquiryForm',reason:'validation_contact'}); return; }
     if(d.get('botcheck')) return;
     btn.disabled=true; btn.textContent='Sending...';
     try{
       var res=await fetch('https://api.web3forms.com/submit',{method:'POST',body:d});
       var j=await res.json();
-      if(j && j.success){ f.reset(); msg.style.color='#15803d'; msg.textContent='Thank you. Our team will contact you shortly.'; }
+      if(j && j.success){ ev('generate_lead',{form_id:'quickEnquiryForm',service:d.get('service')||'',source:'web3forms'}); f.reset(); msg.style.color='#15803d'; msg.textContent='Thank you. Our team will contact you shortly.'; }
       else throw new Error('rejected');
-    }catch(err){
+    }catch(err){ ev('form_error',{form_id:'quickEnquiryForm',reason:'submission_failed'});
       msg.style.color='#b91c1c';
       msg.textContent='We could not send your enquiry. Please call +91 89206 03270 or WhatsApp us.';
     }finally{ btn.disabled=false; btn.textContent='Get Your Quotation'; }
@@ -918,5 +919,6 @@ document.addEventListener('DOMContentLoaded',function(){
 </script>
 
     <script src="i18n.js" defer></script>
+<script src="/ga-events.js" defer></script>
 </body>
 </html>
