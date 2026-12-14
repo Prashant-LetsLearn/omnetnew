@@ -8,3 +8,11 @@ body:has(.m-action-bar) .omnet-sticky-wa {
   visibility: hidden !important;
   pointer-events: none !important;
 }
+
+/* Mobile: the back-to-top button sits under the Get Quote button of the
+   replacement action bar. Hide it on mobile where the bar exists. */
+@media (max-width: 768px) {
+  body:has(.m-action-bar) .back-to-top {
+    display: none !important;
+  }
+}
